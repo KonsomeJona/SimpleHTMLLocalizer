@@ -29,6 +29,10 @@ class LocalizedTextElement extends HTMLElement {
 
     getLang() {
         var lang = (navigator.languages != undefined)?navigator.languages[0]:navigator.language;
+        //check if forcehl is set in localStorage, if so use that instead of the browser language
+        if(localStorage.getItem('forcehl') != null){
+            lang = localStorage.getItem('forcehl');
+        }
         // Ignore country code (example: en-US -> en)
         return lang.split("-")[0];
     }
