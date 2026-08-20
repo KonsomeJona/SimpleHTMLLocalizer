@@ -25,11 +25,23 @@
             <localized-text key="hello_world" lang="xyz"></localized-text>
         </p>
         <button onclick="localizedPopup()">Localized JavaScript!</button>
+        <button onclick="localizedJapanesePopup()">Localized JavaScript but in Japanese!</button>
+
+        <p>
+            You can also globally force the localizer to use a specific language by setting the `forcehl` key in localStorage.
+            <button onclick="localStorage.setItem('forcehl', 'ja'); location.reload();">Force Japanese</button>
+            <button onclick="localStorage.setItem('forcehl', 'en'); location.reload();">Force English</button>
+            <button onclick="localStorage.removeItem('forcehl'); location.reload();">Use navigator default language</button>
+        </p>
+
         <script>
             
 
             function localizedPopup() {
                 alert(window.localizedText('hello_world'));
+            }
+            function localizedJapanesePopup() {
+                alert(window.localizedText('hello_world', "ja"));
             }
         </script>
     </body>
