@@ -24,5 +24,13 @@
             Use a language with non translation available: <br />
             <localized-text key="hello_world" lang="xyz"></localized-text>
         </p>
+        <button onclick="localizedPopup()">Localized JavaScript!</button>
+        <script>
+            
+
+            function localizedPopup() {
+                alert(window.localizedText('hello_world'));
+            }
+        </script>
     </body>
 </html>
