@@ -41,7 +41,28 @@ You're now ready to localize any HTML text inside your page! To do that, use the
 If you want to force a specific language for your text to be localized, add the _lang_ attribute.
 
 ```html
-<localized-text key="hello_world" lang="ja"></localized-text><
+<localized-text key="hello_world" lang="ja"></localized-text>
+```
+
+To get localized text in JavaScript, use _window.localizedText()_
+
+```js
+alert(window.localizedText("hello_world"))
+```
+
+You can also add a language attribute
+
+```js
+alert(window.localizedText("hello_world", "ja"))
+```
+
+If you want to set your app's language globally, you can set the key forcehl in localStorage
+
+```js
+// set to japanese
+localStorage.setItem('forcehl', 'ja');
+// remove key to use navigator default
+localStorage.removeItem('forcehl');
 ```
 
 # Example
